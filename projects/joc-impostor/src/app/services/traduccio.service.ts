@@ -51,7 +51,7 @@ export class TraduccioService {
       idioma_castella: 'Castellà',
       idioma_angles: 'Anglès',
       pista_label: "Pista per a l'impostor",
-      pista_desc: "L'impostor veu la pista en lloc d'IMPOSTOR",
+      pista_desc: "L'impostor veu la pista a més d'IMPOSTOR",
       ribes_info: 'Mode local amb paraules de Sant Pere de Ribes.',
       canviar_label: 'Permetre canviar paraula',
       canviar_desc: 'El primer jugador pot canviar la paraula si no li agrada',
@@ -70,6 +70,7 @@ export class TraduccioService {
       // Repartiment
       repartiment_titol: 'Repartiment de Rols',
       repartiment_subtitol: 'Cada jugador ha de tocar el seu nom per veure el rol',
+      repartiment_tornar: '← Tornar a la configuració',
       toca_revelar: '👆 Toca per revelar',
       tots_llestos: 'Tots llestos! Iniciant el debat...',
 
@@ -124,7 +125,7 @@ export class TraduccioService {
       idioma_castella: 'Castellano',
       idioma_angles: 'Inglés',
       pista_label: 'Pista para el impostor',
-      pista_desc: 'El impostor ve la pista en lugar de IMPOSTOR',
+      pista_desc: 'El impostor ve la pista además de IMPOSTOR',
       ribes_info: 'Modo local con palabras de Sant Pere de Ribes.',
       canviar_label: 'Permitir cambiar palabra',
       canviar_desc: 'El primer jugador puede cambiar la palabra si no le gusta',
@@ -142,6 +143,7 @@ export class TraduccioService {
 
       repartiment_titol: 'Reparto de Roles',
       repartiment_subtitol: 'Cada jugador debe tocar su nombre para ver su rol',
+      repartiment_tornar: '← Volver a la configuración',
       toca_revelar: '👆 Toca para revelar',
       tots_llestos: '¡Todos listos! Iniciando el debate...',
 
@@ -193,7 +195,7 @@ export class TraduccioService {
       idioma_castella: 'Spanish',
       idioma_angles: 'English',
       pista_label: 'Hint for the impostor',
-      pista_desc: 'The impostor sees the hint instead of IMPOSTOR',
+      pista_desc: 'The impostor sees the hint as well as IMPOSTOR',
       ribes_info: 'Local mode with words from Sant Pere de Ribes.',
       canviar_label: 'Allow changing the word',
       canviar_desc: "The first player can change the word if they don't like it",
@@ -211,6 +213,7 @@ export class TraduccioService {
 
       repartiment_titol: 'Role Assignment',
       repartiment_subtitol: 'Each player must tap their name to see their role',
+      repartiment_tornar: '← Back to setup',
       toca_revelar: '👆 Tap to reveal',
       tots_llestos: 'All set! Starting the debate...',
 

@@ -1,5 +1,22 @@
 :host { display: block; }
 
+.btn-tornar {
+  align-self: flex-start;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: border-color var(--t), color var(--t), background var(--t);
+}
+.btn-tornar:hover {
+  border-color: var(--border-hover);
+  color: var(--text-1);
+  background: var(--bg-card);
+}
+
 .capçalera {
   width: 100%;
   display: flex;

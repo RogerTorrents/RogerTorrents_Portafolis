@@ -14,5 +14,10 @@ export class Debat {
 
   readonly dadesRonda = computed(() => this.joc.obtenirDadesRonda());
   readonly jugadors = computed(() => this.joc.estatPartida()?.jugadors ?? []);
-  readonly jugadorInicial = computed(() => this.joc.estatPartida()?.jugadorInicial ?? '');
+  /** Índex del jugador que comença (per destacar-lo encara que el nom es repeteixi). */
+  readonly indexInicial = computed(() => this.joc.estatPartida()?.jugadorInicial ?? null);
+  readonly jugadorInicial = computed(() => {
+    const index = this.indexInicial();
+    return index === null ? '' : (this.jugadors()[index]?.nom ?? '');
+  });
 }

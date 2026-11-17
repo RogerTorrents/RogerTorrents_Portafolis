@@ -1,5 +1,12 @@
 <div class="pagina">
 
+  <!-- Tornar enrere: es tornen a repartir rols i paraula amb els mateixos jugadors -->
+  @if (!totHanVist()) {
+    <button class="btn-tornar" (click)="joc.tornarAJugar()">
+      {{ ts.t('repartiment_tornar') }}
+    </button>
+  }
+
   <header class="capçalera">
     <div class="titol-wrap">
       <h2>{{ ts.t('repartiment_titol') }}</h2>
@@ -13,11 +20,11 @@
   </header>
 
   <div class="jugadors-llista">
-    @for (jugador of jugadors(); track jugador.nom) {
+    @for (jugador of jugadors(); track $index; let i = $index) {
       <button
         class="jugador-btn"
         [class.vist]="jugador.haVist"
-        (click)="obrirPopup(jugador)"
+        (click)="obrirPopup(i)"
         [disabled]="jugador.haVist"
       >
         <span class="jugador-nom">{{ jugador.nom }}</span>

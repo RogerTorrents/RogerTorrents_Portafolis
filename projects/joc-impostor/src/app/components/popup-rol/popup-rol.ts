@@ -19,25 +19,9 @@ export class PopupRol {
 
   readonly revelat = signal(false);
 
-  readonly esImpostorPur = computed(() =>
-    this.jugador().rol === 'impostor' && this.jugador().paraula === 'IMPOSTOR'
-  );
-
   readonly esImpostorAmbPista = computed(() =>
     this.jugador().rol === 'impostor' && this.jugador().paraula !== 'IMPOSTOR'
   );
-
-  readonly classeParaula = computed(() => {
-    if (this.esImpostorPur()) return 'impostor';
-    if (this.esImpostorAmbPista()) return 'pista';
-    return 'jugador';
-  });
-
-  readonly etiquetaParaula = computed(() => {
-    if (this.esImpostorPur()) return '';
-    if (this.esImpostorAmbPista()) return this.ts.t('popup_la_teva_pista');
-    return this.ts.t('popup_la_teva_paraula');
-  });
 
   revelar(): void {
     this.revelat.set(true);

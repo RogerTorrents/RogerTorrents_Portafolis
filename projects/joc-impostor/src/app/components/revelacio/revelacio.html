@@ -25,7 +25,7 @@
       {{ impostors().length === 1 ? ts.t('revelacio_impostor') : ts.t('revelacio_impostors') }}
     </p>
     <div class="jugadors-rol">
-      @for (jugador of impostors(); track jugador.nom) {
+      @for (jugador of impostors(); track $index) {
         <div class="tag-impostor">
           <span class="tag-icon">🔴</span>
           {{ jugador.nom }}
@@ -41,7 +41,7 @@
       {{ ts.t('revelacio_seguidors') }}
     </p>
     <div class="jugadors-rol">
-      @for (jugador of jugadorsNormals(); track jugador.nom) {
+      @for (jugador of jugadorsNormals(); track $index) {
         <div class="tag-jugador">
           <span class="tag-icon">🟢</span>
           {{ jugador.nom }}

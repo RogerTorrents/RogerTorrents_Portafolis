@@ -250,7 +250,9 @@ Cada jugador es veu sempre a si mateix a baix de la pantalla,
 independentment del seu seient absolut. `services/seients.util.ts`
 (`posicioRelativa(seientAbsolut, elMeuSeient)`) calcula `baix/dalt/esquerra/
 dreta` a partir del desplaçament mòdul 4 — `dalt` sempre és la parella
-(seient+2). Reutilitzat a `sala-espera` (component `cadira`) i `taula-joc`
+(seient+2) i el seient+1 (el següent en torn) va a la `dreta`, perquè el joc
+giri d'esquerra a dreta (antihorari: baix → dreta → dalt → esquerra; canviat
+el 2026-11-14, abans girava al revés). El backend no es toca: sempre seient+1. Reutilitzat a `sala-espera` (component `cadira`) i `taula-joc`
 (component `seient-jugador`). **Important, après verificant amb Playwright**:
 posicionar aquests 4 llocs amb CSS Grid `template-areas` amb columnes/files
 `auto` és fràgil (el `width:%` d'un fill dins d'una pista `auto` no té base
@@ -1874,3 +1876,7 @@ el mateix `BrowserContext` de Playwright per estalviar recursos, comparteixen
 `localStorage` i el jugador 1 intenta reconnectar automàticament amb el
 `jugadorToken` del jugador 0 en carregar — cal sempre un `browser.
 newContext()` **separat** per cada jugador simulat, mai reutilitzar-ne un.
+
+### Bots: trucar menys (2026-11-14)
+
+`FACTOR_TRUC = 0.23` a `joc.bot.ts` multiplica les probabilitats de `volCantarTruc`. Ajustat amb una simulació de 2000 partides bot contra bot: de 0,81 a 0,32 trucs per mà (−61 %, objectiu −60 %). No és 0,4 perquè el bot pot trucar a cada carta que juga i les probabilitats s'acumulen.

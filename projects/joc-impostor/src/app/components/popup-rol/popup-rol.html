@@ -14,21 +14,26 @@
   } @else {
     <div class="rol-revelat">
 
-      @if (etiquetaParaula()) {
-        <div class="etiqueta-rol">{{ etiquetaParaula() }}</div>
-      }
-
-      <div class="paraula-contenidor">
-        <div class="paraula-text" [class]="classeParaula()">
-          {{ jugador().paraula }}
+      @if (jugador().rol === 'impostor') {
+        <!-- L'impostor sempre veu IMPOSTOR; si té pista, apareix a sota com a ajuda -->
+        <div class="paraula-contenidor">
+          <div class="paraula-text impostor">IMPOSTOR</div>
         </div>
-      </div>
 
-      @if (esImpostorPur()) {
-        <p class="hint-impostor">{{ ts.t('popup_hint_impostor') }}</p>
-      }
-      @if (esImpostorAmbPista()) {
-        <p class="hint-pista">{{ ts.t('popup_hint_pista') }}</p>
+        @if (esImpostorAmbPista()) {
+          <div class="etiqueta-rol">{{ ts.t('popup_la_teva_pista') }}</div>
+          <div class="paraula-contenidor">
+            <div class="paraula-text pista">{{ jugador().paraula }}</div>
+          </div>
+          <p class="hint-pista">{{ ts.t('popup_hint_pista') }}</p>
+        } @else {
+          <p class="hint-impostor">{{ ts.t('popup_hint_impostor') }}</p>
+        }
+      } @else {
+        <div class="etiqueta-rol">{{ ts.t('popup_la_teva_paraula') }}</div>
+        <div class="paraula-contenidor">
+          <div class="paraula-text jugador">{{ jugador().paraula }}</div>
+        </div>
       }
     </div>
 

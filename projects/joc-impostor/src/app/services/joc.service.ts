@@ -52,7 +52,8 @@ export interface EstatPartida {
   indexParaulaActual: number;
   lotParaules: LotParaules;
   canvisRestants: number;
-  jugadorInicial: string | null;
+  /** Índex (no nom) del jugador que comença: hi pot haver noms repetits. */
+  jugadorInicial: number | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -66,6 +67,9 @@ export class JocService {
   readonly carregant = signal<boolean>(false);
   readonly errorApi = signal<string | null>(null);
   readonly configAnterior = signal<ConfiguracioPartida | null>(null);
+
+  /** Pas automàtic al debat; es cancel·la si es torna enrere abans que salti. */
+  private temporitzadorDebat: ReturnType<typeof setTimeout> | null = null;
 
   async iniciarPartida(config: ConfiguracioPartida): Promise<void> {
     this.carregant.set(true);
@@ -198,17 +202,18 @@ export class JocService {
     });
   }
 
-  marcarHaVist(nom: string): void {
+  /** Es treballa per índex perquè dos jugadors poden tenir el mateix nom. */
+  marcarHaVist(index: number): void {
     const estat = this.estatPartida();
     const config = this.configuracio();
     if (!estat || !config) return;
 
-    const jugador = estat.jugadors.find(j => j.nom === nom);
+    const jugador = estat.jugadors[index];
     if (!jugador || jugador.haVist) return;
 
-    const novsJugadors = estat.jugadors.map(j => j.nom === nom ? { ...j, haVist: true } : j);
+    const novsJugadors = estat.jugadors.map((j, i) => i === index ? { ...j, haVist: true } : j);
     const totHanVist = novsJugadors.every(j => j.haVist);
-    const jugadorInicial = totHanVist && !estat.jugadorInicial
+    const jugadorInicial = totHanVist && estat.jugadorInicial === null
       ? this.triarJugadorInicial(novsJugadors)
       : estat.jugadorInicial;
 
@@ -221,25 +226,37 @@ export class JocService {
     });
 
     if (totHanVist) {
-      setTimeout(() => this.pantalla.set(3), 1200);
+      this.temporitzadorDebat = setTimeout(() => {
+        this.temporitzadorDebat = null;
+        this.pantalla.set(3);
+      }, 1200);
     }
   }
 
-  private triarJugadorInicial(jugadors: JugadorPartida[]): string {
+  private triarJugadorInicial(jugadors: JugadorPartida[]): number {
     const pesTotal = jugadors.reduce((s, j) => s + (j.rol === 'impostor' ? 1 : 2), 0);
     let r = Math.random() * pesTotal;
-    for (const j of jugadors) {
+    for (const [i, j] of jugadors.entries()) {
       r -= j.rol === 'impostor' ? 1 : 2;
-      if (r <= 0) return j.nom;
+      if (r <= 0) return i;
     }
-    return jugadors[jugadors.length - 1].nom;
+    return jugadors.length - 1;
   }
 
   revelarFinal(): void {
     this.pantalla.set(4);
   }
 
+  /**
+   * Torna a la configuració conservant jugadors i opcions (es fa servir tant
+   * en acabar la partida com per tirar enrere des del repartiment de rols).
+   * En tornar a començar es reparteixen rols i paraula nous.
+   */
   tornarAJugar(): void {
+    if (this.temporitzadorDebat) {
+      clearTimeout(this.temporitzadorDebat);
+      this.temporitzadorDebat = null;
+    }
     this.configAnterior.set(this.configuracio());
     this.estatPartida.set(null);
     this.configuracio.set(null);

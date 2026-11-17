@@ -14,13 +14,14 @@ export class Repartiment {
   readonly joc = inject(JocService);
   readonly ts = inject(TraduccioService);
 
-  readonly jugadorActiuNom = signal<string | null>(null);
+  /** Per índex, no per nom: dos jugadors poden dir-se igual. */
+  readonly jugadorActiuIndex = signal<number | null>(null);
 
   // Computed per actualitzar-se automàticament quan canvia la paraula al servei
   readonly jugadorActiu = computed<JugadorPartida | null>(() => {
-    const nom = this.jugadorActiuNom();
-    if (!nom) return null;
-    return this.joc.estatPartida()?.jugadors.find(j => j.nom === nom) ?? null;
+    const index = this.jugadorActiuIndex();
+    if (index === null) return null;
+    return this.joc.estatPartida()?.jugadors[index] ?? null;
   });
 
   readonly jugadors = computed(() => this.joc.estatPartida()?.jugadors ?? []);
@@ -35,18 +36,18 @@ export class Repartiment {
   });
   readonly canvisRestantsActuals = computed(() => this.joc.canvisRestantsActuals());
 
-  obrirPopup(jugador: JugadorPartida): void {
-    if (!jugador.haVist) {
-      this.jugadorActiuNom.set(jugador.nom);
+  obrirPopup(index: number): void {
+    if (!this.jugadors()[index]?.haVist) {
+      this.jugadorActiuIndex.set(index);
     }
   }
 
   tancarPopup(): void {
-    const jugador = this.jugadorActiu();
-    if (jugador) {
-      this.joc.marcarHaVist(jugador.nom);
+    const index = this.jugadorActiuIndex();
+    if (index !== null) {
+      this.joc.marcarHaVist(index);
     }
-    this.jugadorActiuNom.set(null);
+    this.jugadorActiuIndex.set(null);
   }
 
   onCanviarParaula(): void {

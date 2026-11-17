@@ -25,9 +25,9 @@
   <div class="card jugadors-card">
     <p class="card-etiqueta">{{ ts.t('debat_jugadors') }}</p>
     <div class="jugadors-llista">
-      @for (jugador of jugadors(); track jugador.nom) {
-        <div class="jugador-nom" [class.inicial]="jugador.nom === jugadorInicial()">
-          @if (jugador.nom === jugadorInicial()) {
+      @for (jugador of jugadors(); track $index; let i = $index) {
+        <div class="jugador-nom" [class.inicial]="i === indexInicial()">
+          @if (i === indexInicial()) {
             <span class="fletxa">▶</span>
           }
           {{ jugador.nom }}

@@ -3,7 +3,13 @@ import { JugadorPublic } from '../models/sala.model';
 
 export type PosicioTaula = 'baix' | 'esquerra' | 'dalt' | 'dreta';
 
-const POSICIONS: readonly PosicioTaula[] = ['baix', 'esquerra', 'dalt', 'dreta'];
+/**
+ * Ordre a pantalla dels desplaçaments 0..3. El servidor fa avançar el torn
+ * (i el distribuïdor) sempre a seient+1, així que el seient+1 es col·loca a
+ * la `dreta`: el joc gira en sentit antihorari (baix → dreta → dalt →
+ * esquerra), és a dir, d'esquerra a dreta, com al truc tradicional.
+ */
+const POSICIONS: readonly PosicioTaula[] = ['baix', 'dreta', 'dalt', 'esquerra'];
 
 /**
  * Cada jugador es veu sempre a si mateix assegut a baix de la pantalla

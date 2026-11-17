@@ -107,7 +107,7 @@ L'usuari comença sense triar categoria. La IA genera 15 parelles independents (
 - Cada element és independent temàticament dels altres
 
 **Mecànica especial del Cas B:**
-- L'impostor, en lloc de veure "IMPOSTOR", veu la **pista** (`pista`) de la paraula activa. Això li dona un avantatge parcial per intentar endevinar o dissimular, fent el joc viable.
+- L'impostor veu sempre "IMPOSTOR" i, a sota, la **pista** (`pista`) de la paraula activa (des del 2026-11-14; abans només veia la pista i creava confusió). Això li dona un avantatge parcial per intentar endevinar o dissimular, fent el joc viable.
 - L'usuari pot activar/desactivar la opció de mostrar pista per al mode lliure des de la configuració.
 
 ---
@@ -299,6 +299,8 @@ L'app té **4 pantalles** gestionades internament pel `JocService` (sense navega
   - Botó condicional "No m'agrada aquesta paraula" (visible sols si es compleixen les condicions de §3.3).
   - Botó "He entès el meu rol, tancar" → marca `haVist = true`, tanca l'overlay.
 - En clicar un nom amb `haVist === true`: no fa res (rol ja vist, no es pot reobrir).
+- Els jugadors s'identifiquen per **índex** (no per nom): hi pot haver noms repetits i cadascun s'obre per separat (`marcarHaVist(index)`, `jugadorInicial: number`).
+- Botó "← Tornar a la configuració" (fins que tots han vist el rol): torna a la Pantalla 1 amb els mateixos jugadors i opcions (`tornarAJugar`), per si algú s'ha despistat o es vol una altra paraula. En tornar a començar es reparteixen rols i paraula nous. `tornarAJugar` cancel·la el `setTimeout` del pas automàtic al debat.
 
 **Transició:** quan tots els jugadors tenen `haVist === true` → passa automàticament a Pantalla 3.
 
