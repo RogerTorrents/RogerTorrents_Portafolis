@@ -10,5 +10,6 @@ export const environment = {
     'som-hi': 'https://som-hi.rogertorrents.com',
     'juguem-al-truc': 'https://truc.rogertorrents.com',
     'altres-projectes': 'https://altres-projectes.rogertorrents.com',
+    quinto: 'https://quinto.rogertorrents.com',
   },
 };

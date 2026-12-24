@@ -1,0 +1,12 @@
+:host { display: grid; gap: 1rem; }
+.cap { display: flex; align-items: center; gap: 0.6rem; }
+h2 { font-size: 2.6rem; outline: none; }
+.etiqueta { font-weight: 700; }
+.xifra { font-size: 2.6rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.detall { color: var(--tinta-suau); }
+.avis { margin-top: 0.5rem; }
+dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: 0.6rem 0; border-top: 1px solid var(--linia); }
+dt { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+.nom { font-weight: 600; overflow-wrap: anywhere; }
+.pes { color: var(--tinta-suau); }
+dd { margin-left: auto; font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }

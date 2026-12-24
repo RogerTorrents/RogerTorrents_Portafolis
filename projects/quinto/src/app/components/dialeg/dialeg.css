@@ -1,0 +1,13 @@
+dialog {
+  width: min(480px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow-y: auto;
+  color: var(--tinta);
+  background: var(--paper);
+  border: none;
+  border-radius: 18px;
+}
+dialog::backdrop { background: rgb(60 20 10 / 55%); }
+.contingut { display: grid; gap: 1rem; padding: 1.5rem; }
+h2 { font-size: 2rem; overflow-wrap: anywhere; }

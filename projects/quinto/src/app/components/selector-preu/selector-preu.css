@@ -1,0 +1,15 @@
+:host { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.6rem; }
+button {
+  min-height: 56px;
+  padding: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vermell);
+  background: #fff;
+  border: 2px solid var(--vermell);
+  border-radius: 10px;
+  transition: background-color 0.12s, color 0.12s;
+}
+button:hover { background: var(--groc-clar); }
+button[aria-pressed='true'] { color: var(--paper); background: var(--vermell); }

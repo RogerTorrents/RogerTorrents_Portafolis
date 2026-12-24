@@ -1,0 +1,26 @@
+:host { display: block; padding: clamp(1.2rem, 4vw, 3rem) 1rem 3rem; }
+form { display: grid; gap: 1.2rem; width: min(640px, 100%); margin-inline: auto; }
+h1 { font-size: clamp(2.6rem, 9vw, 3.8rem); }
+h2, label { font-family: var(--font-cos); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--tinta); }
+.seccions { display: grid; gap: 2rem; }
+.camp { display: grid; gap: 0.6rem; }
+.ajuda { margin-top: -0.4rem; font-size: 0.92rem; color: var(--tinta-suau); }
+.camp-text::placeholder { color: #77745c; }
+
+.altre { display: grid; grid-template-columns: minmax(0, 200px) auto; justify-content: start; align-items: start; gap: 0.6rem; margin-top: 0.4rem; }
+.altre .boto { margin-top: 1.85rem; min-height: 50px; }
+
+li { display: grid; grid-template-columns: auto minmax(0, 1fr) 112px 44px; align-items: center; gap: 0.6rem; padding: 0.35rem 0; }
+.pes { position: relative; }
+.pes .camp-text { padding-right: 2.1rem; font-weight: 600; text-align: right; }
+.pes span { position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--tinta-suau); }
+.treure { display: grid; place-items: center; height: 44px; color: var(--vermell); border-radius: 10px; }
+.treure:hover { background: var(--groc-clar); }
+.treure:disabled { visibility: hidden; }
+
+.peu-parts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; }
+.suma { font-weight: 700; color: #35630f; }
+.suma--mal { color: var(--vermell); }
+
+.botons { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; }
+.botons .boto--gran { flex: 1 1 220px; max-width: 340px; }

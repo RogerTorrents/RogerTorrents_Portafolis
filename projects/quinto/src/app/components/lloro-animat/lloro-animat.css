@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  position: relative;
+  aspect-ratio: 560 / 708;
+  /* Es balanceja des de les potes, com si la branca es mogués una mica. */
+  transform-origin: 50% 60%;
+  animation: balanceig 3.6s ease-in-out infinite alternate;
+}
+img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+img.visible { visibility: visible; }
+
+@keyframes balanceig {
+  from { transform: rotate(-1.8deg); }
+  to { transform: translateY(-4px) rotate(1.8deg); }
+}

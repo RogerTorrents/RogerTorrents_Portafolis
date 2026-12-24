@@ -17,7 +17,8 @@ L'ecosistema està dissenyat com un Sistema Operatiu modular on la Web Core engl
   ├── mes-que-un-joc ──────> Port 4206
   ├── som-hi ──────> Port 4207
   ├── juguem-al-truc ──────> Port 4208
-  └── altres-projectes ──────> Port 4209
+  ├── altres-projectes ──────> Port 4209
+  └── quinto ──────> Port 4210
 
 
 ### 1. El Sistema General (Shell / OS Core)
@@ -46,6 +47,7 @@ L'ecosistema està dissenyat com un Sistema Operatiu modular on la Web Core engl
   - `som-hi` -> `http://localhost:4207`
   - `juguem-al-truc` -> `http://localhost:4208`
   - `altres-projectes` -> `http://localhost:4209`
+  - `quinto` -> `http://localhost:4210`
 
 ---
 
@@ -70,6 +72,7 @@ L'ecosistema està dissenyat com un Sistema Operatiu modular on la Web Core engl
 - **Som-hi:** Llegir `context/apps/som-hi/som-hi.md`
 - **Juguem al Truc:** Llegir `context/apps/juguem-al-truc/juguem-al-truc.md`
 - **Altres projectes:** Llegir `context/apps/altres-projectes/altres-projectes.md`
+- **Quinto:** Llegir `context/apps/quinto/quinto.md`
 
 ---
 

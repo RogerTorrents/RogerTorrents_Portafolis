@@ -70,6 +70,12 @@
     },
     {
       "path": "./projects/altres-projectes/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/quinto/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/quinto/tsconfig.spec.json"
     }
   ]
 }

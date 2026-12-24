@@ -16,7 +16,7 @@ export class Desktop implements OnDestroy {
   //   fila 0: Sobre mi        | Juguem al Truc   | Som-hi
   //   fila 1: Més que un joc  | GeoExplorer      | L'Impostor
   //   fila 2: LinkedIn        | Fons de pantalla |
-  //   fila 3: Altres projectes
+  //   fila 3: Altres projectes | Quinto
   private readonly appDefs = [
     { id: 'sobre-mi', nameKey: 'app_sobre_mi', icon: 'sobre-mi/logo.png', showInDesktop: true, col: 0, fila: 0 },
     { id: 'juguem-al-truc', nameKey: 'app_juguem_al_truc', icon: 'juguem-al-truc/logo.png', showInDesktop: true, col: 1, fila: 0 },
@@ -27,6 +27,7 @@ export class Desktop implements OnDestroy {
     { id: 'linkedin', nameKey: 'app_linkedin', icon: 'linkedin/logo.png', showInDesktop: true, col: 0, fila: 2 },
     { id: 'fons-depantalla', nameKey: 'app_fons_depantalla',  icon: 'fons-de-pantalla/logo.png', showInDesktop: true, col: 1, fila: 2 },
     { id: 'altres-projectes', nameKey: 'app_altres_projectes', icon: 'altres-projectes/logo.png', showInDesktop: true, col: 0, fila: 3 },
+    { id: 'quinto', nameKey: 'app_quinto', icon: 'quinto/logo.png', showInDesktop: true, col: 1, fila: 3 },
   ];
 
   private readonly dispositiu = inject(DispositiuService);

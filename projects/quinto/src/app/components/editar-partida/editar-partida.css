@@ -1,0 +1,8 @@
+form { display: grid; gap: 1.1rem; }
+dl { padding: 0.5rem 0.9rem; background: var(--groc-clar); border-radius: 10px; }
+dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.2rem 0; }
+dl > div:first-child, dd { font-weight: 700; }
+dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mostra { display: inline-block; }
+.botons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.7rem; }
+.boto:disabled { opacity: 0.45; cursor: not-allowed; }

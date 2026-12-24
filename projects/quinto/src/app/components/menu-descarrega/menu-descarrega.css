@@ -1,0 +1,5 @@
+:host { position: relative; display: block; margin-left: auto; }
+.opcions { position: absolute; z-index: 5; right: 0; top: calc(100% + 6px); width: max-content; max-width: calc(100vw - 3rem); padding: 0.3rem; background: #fff; border: 2px solid var(--vermell); border-radius: var(--radi); }
+.opcions button { display: block; width: 100%; min-height: 48px; padding: 0.5rem 0.9rem; font-weight: 600; text-align: left; border-radius: 9px; }
+.opcions button:hover { background: var(--groc-clar); }
+.error { position: absolute; right: 0; width: max-content; max-width: 260px; }

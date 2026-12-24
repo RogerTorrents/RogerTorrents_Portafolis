@@ -9,5 +9,6 @@ export const environment = {
     'som-hi': 'http://localhost:4207',
     'juguem-al-truc': 'http://localhost:4208',
     'altres-projectes': 'http://localhost:4209',
+    quinto: 'http://localhost:4210',
   },
 };

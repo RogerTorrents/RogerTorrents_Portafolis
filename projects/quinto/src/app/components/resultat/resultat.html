@@ -1,0 +1,29 @@
+@let f = fila();
+<div class="cap">
+  <h2 #titol tabindex="-1">{{ ts.t('partida_n', f.numero) }}</h2>
+  <button type="button" class="boto boto--text" (click)="corregir.emit()">{{ ts.t('corregir') }}</button>
+</div>
+
+<div class="pagat">
+  <p class="etiqueta">{{ ts.t('pagat') }}</p>
+  <p class="xifra">{{ ts.diners(f.resultat.pagat) }}</p>
+  <p class="detall">{{ ts.t('resta', ts.diners(f.partida.total), ts.diners(f.partida.canvi)) }}</p>
+  @if (detall()) {
+    <p class="detall">{{ detall() }}</p>
+  } @else {
+    <p class="avis">{{ ts.t('avis_multiple', ts.diners(f.resultat.pagat), ts.diners(f.partida.preu)) }}</p>
+  }
+</div>
+
+<dl>
+  @for (x of f.resultat.imports; track x.part.id) {
+    <div>
+      <dt>
+        <span class="mostra" [style.background]="'var(--part-' + x.part.color + ')'"></span>
+        <span class="nom">{{ x.part.nom }}</span>
+        <span class="pes">{{ ts.percentatge(x.part.pes) }}</span>
+      </dt>
+      <dd>{{ ts.diners(x.import) }}</dd>
+    </div>
+  }
+</dl>

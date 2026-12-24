@@ -1,0 +1,65 @@
+@let q = quinto();
+@let r = resum();
+<header [class.sol]="!r.files.length">
+  <button type="button" class="boto boto--text tornar" (click)="servei.tancar()">
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    {{ ts.t('tornar') }}
+  </button>
+  <button type="button" class="boto boto--text" (click)="configurar.emit()">{{ ts.t('configurar_titol') }}</button>
+  <h1>{{ q.nom }}</h1>
+</header>
+
+<main [class.sol]="!r.files.length">
+  <section class="paper joc">
+    @if (q.esborrany; as esborrany) {
+      <app-partida-nova [quinto]="q" [esborrany]="esborrany" (calculada)="mostrarResultat($event)" />
+    } @else {
+      @if (ultima(); as fila) {
+        <app-resultat [fila]="fila" (corregir)="editar(fila.partida.id)" />
+      }
+      <button type="button" class="boto boto--ple boto--gran iniciar" (click)="iniciar()">{{ ts.t('iniciar_partida', r.files.length + 1) }}</button>
+    }
+  </section>
+
+  @if (r.files.length) {
+    <section class="paper resultats">
+      <div class="cap">
+        <h2>{{ ts.t('resultats') }}</h2>
+        <app-menu-descarrega [quinto]="q" [resum]="r" />
+      </div>
+
+      <dl>
+        <div>
+          <dt>{{ ts.t('pagat') }}</dt>
+          <dd>{{ ts.diners(r.pagat) }}</dd>
+        </div>
+        @for (p of r.parts; track p.id; let i = $index) {
+          <div>
+            <dt><span class="mostra" [style.background]="'var(--part-' + p.color + ')'"></span> {{ p.nom }}</dt>
+            <dd>{{ ts.diners(r.totals[i]) }}</dd>
+          </div>
+        }
+      </dl>
+
+      <app-taula [resum]="r" (modificar)="editar($event.partida.id)" (eliminar)="demanarEliminar($event.partida.id)" />
+    </section>
+  } @else {
+    <p class="buit">{{ ts.t('buit') }}</p>
+  }
+
+  <app-lloro-animat class="lloro" />
+</main>
+
+@if (editant(); as f) {
+  <app-editar-partida [partida]="f.partida" [numero]="f.numero" [preus]="q.preus" (desar)="desarEdicio(f.partida.id, $event)" (tancar)="editar(null)" />
+}
+
+@if (eliminant(); as f) {
+  <app-dialeg [titol]="ts.t('eliminar_partida', f.numero)" (tancar)="demanarEliminar(null)">
+    <p>{{ ts.t('eliminar_text', ts.diners(f.partida.total), ts.diners(f.partida.preu)) }}</p>
+    <div class="botons">
+      <button type="button" class="boto boto--linia" (click)="demanarEliminar(null)">{{ ts.t('cancelar') }}</button>
+      <button type="button" class="boto boto--ple" (click)="eliminar(f.partida.id)">{{ ts.t('eliminar') }}</button>
+    </div>
+  </app-dialeg>
+}

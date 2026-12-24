@@ -1,0 +1,39 @@
+:host { display: block; container-type: inline-size; }
+table { width: 100%; border-collapse: collapse; font-size: 0.97rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.65rem 0.45rem; text-align: right; white-space: nowrap; }
+.esquerra { text-align: left; }
+thead th { font-size: 0.88rem; vertical-align: bottom; white-space: normal; border-bottom: 2px solid var(--vermell); }
+thead .mostra { display: inline-block; vertical-align: -0.05em; margin-right: 0.15rem; }
+tbody tr { border-bottom: 1px solid var(--linia); }
+tbody tr:hover { background: var(--groc-clar); }
+.fort, tfoot td, tfoot th { font-weight: 700; }
+tfoot tr { border-top: 2px solid var(--vermell); }
+time { margin-left: 0.5rem; font-size: 0.85rem; font-weight: 400; color: var(--tinta-suau); }
+.paraula { display: none; }
+
+.accions button { display: inline-grid; place-items: center; width: 40px; height: 40px; color: var(--vermell); border-radius: 8px; }
+.accions button:hover { color: var(--paper); background: var(--vermell); }
+.accions button span { display: none; }
+
+/* Sense amplada per a totes les columnes: cada partida és una fitxa. */
+@container (max-width: 820px) {
+  table, tbody, tfoot, tr, th, td { display: block; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2rem; padding: 0.9rem 0; }
+  tbody tr:hover { background: none; }
+  th, td { padding: 0.18rem 0; }
+  th.esquerra { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 0.4rem; font-size: 1.1rem; }
+  td { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 0.5rem; }
+  td::before { content: attr(data-nom); font-weight: 400; color: var(--tinta-suau); }
+  .part::before { padding-left: 0.5rem; border-left: 5px solid var(--color); }
+  .paraula { display: inline; }
+  .nomes-num, .buida { display: none; }
+  .accions { grid-column: 1 / -1; justify-content: flex-start; gap: 0.4rem 1.4rem; padding-top: 0.4rem; }
+  .accions::before { content: none; }
+  .accions button { display: flex; align-items: center; gap: 0.4rem; width: auto; height: 44px; font-weight: 600; }
+  .accions button:hover { color: var(--vermell-fosc); background: none; }
+  .accions button span { display: inline; }
+}
+@container (max-width: 285px) {
+  tr { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,124 @@
+/* Tipografies allotjades al propi build (Fontsource), no a Google Fonts:
+   carregar-les de Google envia la IP del visitant a tercers (RGPD). */
+@import '@fontsource/caveat-brush/400.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/instrument-sans/700.css';
+
+/*
+ * Quinto — l'estètica del cartell "Per Nadal, Quinto": fons groc llis, retolació
+ * vermella, text gairebé negre i la franja blanca de baix. Tema clar únicament.
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --groc:        #efd66f;
+  --groc-fosc:   #dfc04c;
+  --groc-clar:   #faf0c4;
+  --vermell:     #ae2823;
+  --vermell-fosc:#8c1d19;
+  --tinta:       #1a1c12;
+  --tinta-suau:  #56543f;
+  --paper:       #fffdf4;
+  --linia:       #e6dcb4;
+
+  /* Colors de les parts, en ordre fix (validats per a daltonisme sobre --paper). */
+  --part-0: #ae2823;
+  --part-1: #c98412;
+  --part-2: #1f66c1;
+  --part-3: #5a9c25;
+  --part-4: #8a4fa0;
+
+  --font-ma:  'Caveat Brush', 'Segoe Print', cursive;
+  --font-cos: 'Instrument Sans', 'Segoe UI', sans-serif;
+
+  --radi: 14px;
+
+  color-scheme: light;
+}
+
+html { background: var(--groc); }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-cos);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--tinta);
+  background: var(--groc);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; touch-action: manipulation; }
+ul { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-ma);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--vermell);
+}
+
+:focus-visible { outline: 3px solid #1f66c1; outline-offset: 2px; }
+
+/* ── Peces compartides ── */
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radi);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.15s, color 0.15s;
+}
+.boto--ple { color: var(--paper); background: var(--vermell); }
+.boto--ple:hover { background: var(--vermell-fosc); }
+.boto--linia { color: var(--vermell); border: 2px solid currentColor; }
+.boto--linia:hover { color: var(--paper); background: var(--vermell); border-color: var(--vermell); }
+.boto--gran { min-height: 60px; font-size: 1.2rem; }
+.boto--text { padding-inline: 0.6rem; color: var(--vermell); text-decoration: underline; text-underline-offset: 3px; }
+
+.paper { padding: clamp(1rem, 3vw, 1.6rem); background: var(--paper); border-radius: var(--radi); }
+
+.camp-text {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.5rem 0.9rem;
+  background: #fff;
+  border: 2px solid #8b8461;
+  border-radius: 10px;
+}
+.camp-text:focus { border-color: var(--vermell); }
+.camp-text[aria-invalid='true'] { border-color: var(--vermell); background: #fdf1ee; }
+
+.error { font-weight: 600; font-size: 0.95rem; color: var(--vermell); }
+.avis { padding: 0.6rem 0.8rem; font-size: 0.95rem; background: var(--groc-clar); border-radius: 10px; }
+.mostra { flex: none; width: 0.85em; height: 0.85em; border-radius: 3px; }
+
+.visualment-amagat {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

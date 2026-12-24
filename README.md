@@ -19,6 +19,7 @@ s'obre en una finestra pròpia.
 | Som-hi | Plans d'entrenament, amb el mateix compte que GeoExplorer | 4207 |
 | Juguem al Truc | El joc de cartes, multijugador en temps real (Socket.IO) i amb bots | 4208 |
 | Altres projectes | Webs fetes a mida, amb vista prèvia | 4209 |
+| Quinto | Comptador de partides per al quinto de Nadal: recaptació i repartiment | 4210 |
 
 Cada app és un projecte Angular independent del monorepo (`projects/`) i es
 publica al seu subdomini. El Shell les incrusta en iframes i els envia

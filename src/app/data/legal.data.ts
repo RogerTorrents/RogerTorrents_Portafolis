@@ -17,7 +17,7 @@ export interface DocumentLegal {
   readonly seccions: readonly SeccioLegal[];
 }
 
-export const DATA_ACTUALITZACIO = '19/10/2026';
+export const DATA_ACTUALITZACIO = '24/12/2026';
 export const TITULAR = 'Roger Torrents Gabalda';
 export const EMAIL_CONTACTE = 'rogertorrentsgabalda@gmail.com';
 
@@ -65,7 +65,7 @@ export const TEXTOS_LEGALS: Readonly<Record<Idioma, Readonly<Record<PestanyaLega
         {
           titol: 'Galetes i emmagatzematge local',
           paragrafs: [
-            'Aquest web no utilitza galetes de seguiment, analítica ni publicitat. Només desa al teu navegador (localStorage/sessionStorage) dades tècniques imprescindibles: la sessió iniciada, el progrés dels jocs i preferències de visualització. Les pots esborrar quan vulguis des del navegador.',
+            'Aquest web no utilitza galetes de seguiment, analítica ni publicitat. Només desa al teu navegador (localStorage/sessionStorage) dades tècniques imprescindibles: la sessió iniciada, el progrés dels jocs, els comptes que apuntis a Quinto (no surten del teu dispositiu) i preferències de visualització. Les pots esborrar quan vulguis des del navegador.',
           ],
         },
         {
@@ -157,7 +157,7 @@ export const TEXTOS_LEGALS: Readonly<Record<Idioma, Readonly<Record<PestanyaLega
         {
           titol: 'Cookies y almacenamiento local',
           paragrafs: [
-            'Esta web no usa cookies de seguimiento, analítica ni publicidad. Solo guarda en tu navegador (localStorage/sessionStorage) datos técnicos imprescindibles: la sesión iniciada, el progreso de los juegos y preferencias de visualización. Puedes borrarlos cuando quieras desde el navegador.',
+            'Esta web no usa cookies de seguimiento, analítica ni publicidad. Solo guarda en tu navegador (localStorage/sessionStorage) datos técnicos imprescindibles: la sesión iniciada, el progreso de los juegos, las cuentas que anotes en Quinto (no salen de tu dispositivo) y preferencias de visualización. Puedes borrarlos cuando quieras desde el navegador.',
           ],
         },
         {
@@ -249,7 +249,7 @@ export const TEXTOS_LEGALS: Readonly<Record<Idioma, Readonly<Record<PestanyaLega
         {
           titol: 'Cookies and local storage',
           paragrafs: [
-            'This website uses no tracking, analytics or advertising cookies. It only stores strictly necessary technical data in your browser (localStorage/sessionStorage): your login session, game progress and display preferences. You can clear it at any time from your browser.',
+            'This website uses no tracking, analytics or advertising cookies. It only stores strictly necessary technical data in your browser (localStorage/sessionStorage): your login session, game progress, the figures you enter in Quinto (they never leave your device) and display preferences. You can clear it at any time from your browser.',
           ],
         },
         {

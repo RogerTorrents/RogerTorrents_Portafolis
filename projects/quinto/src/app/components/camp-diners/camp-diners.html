@@ -1,0 +1,25 @@
+<label [for]="idCamp()">{{ etiqueta() }}</label>
+<div class="caixa" [class.caixa--gran]="gran()">
+  <input
+    #camp
+    class="camp-text"
+    type="text"
+    inputmode="decimal"
+    autocomplete="off"
+    maxlength="14"
+    [id]="idCamp()"
+    [value]="valor()"
+    [attr.aria-invalid]="error() ? true : null"
+    [attr.aria-describedby]="idCamp() + '-nota'"
+    (input)="escriure($event)"
+  />
+  <span class="simbol" aria-hidden="true">€</span>
+</div>
+<div class="nota" [id]="idCamp() + '-nota'">
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (ajuda()) {
+    <p class="ajuda">{{ ajuda() }}</p>
+  }
+</div>

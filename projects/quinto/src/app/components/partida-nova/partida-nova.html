@@ -1,0 +1,31 @@
+<form novalidate (submit)="calcular($event)">
+  <h2>{{ ts.t('partida_n', quinto().partides.length + 1) }}</h2>
+
+  <div class="grup">
+    <h3 id="titol-preu">{{ ts.t('quin_preu') }}</h3>
+    <app-selector-preu aria-labelledby="titol-preu" [preus]="quinto().preus" [triats]="triats()" (triar)="triar($event)" />
+    @if (errorPreu()) {
+      <p class="error" role="alert">{{ errorPreu() }}</p>
+    }
+  </div>
+
+  <app-camp-diners
+    idCamp="total"
+    [gran]="true"
+    [etiqueta]="ts.t('total')"
+    [ajuda]="ts.t('total_ajuda', ts.diners(quinto().canvi))"
+    [valor]="esborrany().total"
+    [error]="error()"
+    (valorCanviat)="escriure($event)"
+  />
+  <div aria-live="polite">
+    @if (avis()) {
+      <p class="avis">{{ avis() }}</p>
+    }
+  </div>
+
+  <div class="botons">
+    <button type="submit" class="boto boto--ple boto--gran">{{ ts.t('calcular') }}</button>
+    <button type="button" class="boto boto--text" (click)="cancelar()">{{ ts.t('cancelar') }}</button>
+  </div>
+</form>

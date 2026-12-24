@@ -1,0 +1,9 @@
+:host { display: grid; gap: 0.4rem; }
+label { font-weight: 700; }
+.caixa { position: relative; }
+.camp-text { padding-right: 2.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.simbol { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-weight: 600; color: var(--tinta-suau); }
+.caixa--gran .camp-text { min-height: 68px; font-size: 1.9rem; font-weight: 700; }
+.caixa--gran .simbol { font-size: 1.6rem; }
+.nota { display: grid; gap: 0.25rem; }
+.ajuda { font-size: 0.92rem; color: var(--tinta-suau); }

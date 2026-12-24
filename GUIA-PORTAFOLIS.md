@@ -9,7 +9,7 @@
 1. [Visió general](#1-visió-general)
 2. [Mapa de peces](#2-mapa-de-peces)
 3. [El Shell (l'escriptori)](#3-el-shell-lescriptori)
-4. [Les 7 micro-apps](#4-les-7-micro-apps)
+4. [Les 8 micro-apps](#4-les-8-micro-apps)
 5. [Els 4 backends](#5-els-4-backends)
 6. [Bases de dades](#6-bases-de-dades)
 7. [Comptes d'usuari i sessions](#7-comptes-dusuari-i-sessions)
@@ -43,7 +43,7 @@ El portafolis simula un **ordinador amb Windows dins del navegador**. Hi ha una 
 
 | Concepte | Com està fet |
 |---|---|
-| Frontend | **1 monorepo Angular 22** amb 8 projectes: el Shell i 7 apps |
+| Frontend | **1 monorepo Angular 22** amb 9 projectes: el Shell i 8 apps |
 | Backend | **4 APIs** independents: 3 en NestJS i 1 en Express |
 | Bases de dades | **3**: 2 PostgreSQL i 1 MongoDB |
 | Idiomes | Català, castellà i anglès, controlats des del Shell |
@@ -54,7 +54,7 @@ El portafolis simula un **ordinador amb Windows dins del navegador**. Hi ha una 
 
 | Repo | Ruta local | Contingut |
 |---|---|---|
-| `RogerTorrents/RogerTorrents_Portafolis` | `C:\portafolis\front\RogerTorrents-portafolis` | El Shell i les 7 apps (Angular) |
+| `RogerTorrents/RogerTorrents_Portafolis` | `C:\portafolis\front\RogerTorrents-portafolis` | El Shell i les 8 apps (Angular) |
 | `RogerTorrents/back` | `C:\portafolis\back` | `som-hi-api`, `truc-api` i l'API de l'Impostor |
 | `geoexplorer-api` (repo propi) | `C:\portafolis\back\geo-explorer\geoexplorer-api` | L'API del GeoExplorer, amb els comptes d'usuari |
 
@@ -126,7 +126,7 @@ Les URL de cada app (iframe) són a `src/environments/environment(.prod).ts`, ma
 
 ---
 
-## 4. Les 7 micro-apps
+## 4. Les 8 micro-apps
 
 Totes són a `projects/<id>/`. Cadascuna és una app Angular completa, publicada al seu propi subdomini.
 
@@ -206,6 +206,10 @@ El joc de cartes de Sant Pere de Ribes, multijugador en temps real, amb bots.
 ### 🗂️ Altres projectes — `altres-projectes` · `:4209`
 Aparador de webs fetes a mida, amb captures i una vista prèvia (`emprovador`).
 - **Backend:** cap. Per afegir-hi una web nova, cal fer-ne captures amb Playwright i afegir-la a `PROJECTES`.
+
+### 🦜 Quinto — `quinto` · `:4210`
+Comptador de partides per al quinto de Nadal: resta el canvi dels cobradors i reparteix el que ha pagat la gent entre entitat, pot i premi. Taula de partides i descàrrega (imatge amb taula i gràfica, o Excel).
+- **Backend:** cap. Les dades es desen al `localStorage` del dispositiu.
 
 ---
 
@@ -351,6 +355,7 @@ No hi ha cookies de seguiment ni d'analítica (així ho diu també el text legal
 | `context/apps/som-hi/*.md` | Arquitectura, pantalles i fotos d'exercicis |
 | `context/apps/juguem-al-truc/juguem-al-truc.md` | Regles del joc, esdeveniments Socket.IO i historial de bugs (el més llarg) |
 | `context/apps/altres-projectes/altres-projectes.md` | Com afegir una web nova |
+| `context/apps/quinto/quinto.md` | Model de dades, càlcul i disseny del comptador |
 | `.claude/commands/crearApp.md` | Ordre `/crearApp` per generar una app nova |
 
 ### Back (`C:\portafolis\back`)
@@ -367,7 +372,7 @@ No hi ha cookies de seguiment ni d'analítica (així ho diu també el text legal
 
 ```bash
 # Front (des de C:\portafolis\front\RogerTorrents-portafolis)
-npm run start:all          # Shell + 7 apps (4200–4209)
+npm run start:all          # Shell + 8 apps (4200–4210)
 npm start                  # només el Shell
 npx ng build <app>         # build de producció a dist/<app>
 npx ng test <app> --watch=false
@@ -383,7 +388,7 @@ npm run start:dev
 | Peça | Port local |
 |---|---|
 | Shell | 4200 |
-| sobre-mi · joc-impostor · geoexplorer · mes-que-un-joc · som-hi · juguem-al-truc · altres-projectes | 4201 · 4204 · 4205 · 4206 · 4207 · 4208 · 4209 |
+| sobre-mi · joc-impostor · geoexplorer · mes-que-un-joc · som-hi · juguem-al-truc · altres-projectes · quinto | 4201 · 4204 · 4205 · 4206 · 4207 · 4208 · 4209 · 4210 |
 | geoexplorer-api · som-hi-api · truc-api · impostor-api | 3000 · 3001 · 3002 · 3003 |
 | Postgres geo · Mongo geo · Postgres som-hi | 5432 · 27018 · 5433 |
 
@@ -408,7 +413,7 @@ Els secrets locals són als fitxers `.env` de cada backend, i els de producció 
                     ▼                     ▼
        ┌──────────────────────┐  ┌──────────────────────────────┐
        │ CLOUDFLARE PAGES     │  │ RAILWAY  (projecte)          │
-       │ 8 projectes rt-*     │  │ geoexplorer-api  som-hi-api  │
+       │ 9 projectes rt-*     │  │ geoexplorer-api  som-hi-api  │
        │ build des de GitHub  │  │ truc-api         impostor-api│
        └──────────▲───────────┘  │ PostgresGeo PostgresSomhi    │
                   │              │ MongoGeo                     │
@@ -427,7 +432,7 @@ Els secrets locals són als fitxers `.env` de cada backend, i els de producció 
 
 | Servei | Per a què | Cost aprox. | Accés |
 |---|---|---|---|
-| **Cloudflare** | DNS del domini, proxy i HTTPS de tot, i allotjament de les 8 webs (Pages) | Gratuït | dash.cloudflare.com |
+| **Cloudflare** | DNS del domini, proxy i HTTPS de tot, i allotjament de les 9 webs (Pages) | Gratuït | dash.cloudflare.com |
 | **Railway** | 4 APIs i 3 bases de dades | Pla Hobby, ≈ 8–12 $/mes segons l'ús | railway.com |
 | **Piensa Solutions** | Registre del domini i correu | Renovació anual del domini i del correu | Panell de Piensa (`panel.rogertorrents.com`) |
 | **GitHub** | Codi; dispara els desplegaments | Gratuït | github.com/RogerTorrents |
@@ -449,6 +454,7 @@ Els secrets locals són als fitxers `.env` de cada backend, i els de producció 
 | `som-hi.rogertorrents.com` | `rt-som-hi` | `npx ng build som-hi` | `dist/som-hi/browser` |
 | `truc.rogertorrents.com` | `rt-truc` | `npx ng build juguem-al-truc` | `dist/juguem-al-truc/browser` |
 | `altres-projectes.rogertorrents.com` | `rt-altres-projectes` | `npx ng build altres-projectes` | `dist/altres-projectes/browser` |
+| `quinto.rogertorrents.com` | `rt-quinto` | `npx ng build quinto` | `dist/quinto/browser` |
 
 ### APIs (Railway)
 | URL pública | Servei Railway | Port intern | Root directory | Pre-deploy |
@@ -470,7 +476,7 @@ També tenen una adreça interna de Railway (`*-production.up.railway.app`), út
 | Nom | Tipus | Destí | Proxy | Per a |
 |---|---|---|---|---|
 | `rogertorrents.com`, `www` | CNAME | `rt-shell.pages.dev` | 🟠 | Shell |
-| `sobre-mi`, `impostor`, `geoexplorer`, `mes-que-un-joc`, `som-hi`, `truc`, `altres-projectes` | CNAME | `rt-<app>.pages.dev` | 🟠 | Apps |
+| `sobre-mi`, `impostor`, `geoexplorer`, `mes-que-un-joc`, `som-hi`, `truc`, `altres-projectes`, `quinto` | CNAME | `rt-<app>.pages.dev` | 🟠 | Apps |
 | `api-geoexplorer`, `api-som-hi`, `api-truc`, `api-impostor` | CNAME | `<servei>.up.railway.app` | 🟠 | APIs |
 | `_railway-verify.api-*` | TXT | `railway-verify=…` | — | Verificació de Railway (no s'han d'esborrar) |
 | `@` | MX | `mx.buzondecorreo.com` | — | Correu (Piensa) |

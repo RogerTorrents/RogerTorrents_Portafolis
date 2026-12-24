@@ -1,0 +1,27 @@
+<app-dialeg [titol]="ts.t('modificar_n', numero())" (tancar)="tancar.emit()">
+  <form novalidate (submit)="enviar($event)">
+    <app-selector-preu [attr.aria-label]="ts.t('col_preu')" [preus]="opcions()" [triats]="[preu()]" (triar)="preu.set($event)" />
+    <app-camp-diners idCamp="editar-total" [etiqueta]="ts.t('total')" [valor]="total()" [error]="errorTotal()" (valorCanviat)="total.set($event)" />
+    <app-camp-diners idCamp="editar-canvi" [etiqueta]="ts.t('col_canvi')" [valor]="canvi()" [error]="errorCanvi()" (valorCanviat)="canvi.set($event)" />
+
+    @if (resultat(); as r) {
+      <dl>
+        <div><dt>{{ ts.t('pagat') }}</dt><dd>{{ ts.diners(r.pagat) }}</dd></div>
+        @for (x of r.imports; track x.part.id) {
+          <div>
+            <dt><span class="mostra" [style.background]="'var(--part-' + x.part.color + ')'"></span> {{ x.part.nom }} · {{ ts.percentatge(x.part.pes) }}</dt>
+            <dd>{{ ts.diners(x.import) }}</dd>
+          </div>
+        }
+      </dl>
+      @if (!r.quadra) {
+        <p class="avis">{{ ts.t('avis_multiple', ts.diners(r.pagat), ts.diners(preu())) }}</p>
+      }
+    }
+
+    <div class="botons">
+      <button type="button" class="boto boto--linia" (click)="tancar.emit()">{{ ts.t('cancelar') }}</button>
+      <button type="submit" class="boto boto--ple" [disabled]="!resultat()">{{ ts.t('desar') }}</button>
+    </div>
+  </form>
+</app-dialeg>

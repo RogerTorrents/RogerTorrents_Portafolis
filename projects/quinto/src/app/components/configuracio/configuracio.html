@@ -1,0 +1,108 @@
+<form novalidate (submit)="enviar($event)">
+  <h1>{{ ts.t(quinto() ? 'configurar_titol' : 'nou_titol') }}</h1>
+
+  <div class="paper seccions">
+    @if (quinto()?.partides?.length) {
+      <p class="avis">{{ ts.t('nomes_noves') }}</p>
+    }
+
+    <section class="camp">
+      <label for="nom">{{ ts.t('nom') }}</label>
+      <input
+        id="nom"
+        class="camp-text"
+        type="text"
+        maxlength="50"
+        autocomplete="off"
+        [placeholder]="ts.t('nom_exemple')"
+        [value]="nom()"
+        [attr.aria-invalid]="intentat() && errorNom() ? true : null"
+        (input)="nom.set(valorDe($event))"
+      />
+      @if (intentat() && errorNom()) {
+        <p class="error" role="alert">{{ errorNom() }}</p>
+      }
+    </section>
+
+    <section class="camp">
+      <h2 id="titol-preus">{{ ts.t('preus') }}</h2>
+      <p class="ajuda">{{ ts.t('preus_ajuda') }}</p>
+      <app-selector-preu aria-labelledby="titol-preus" [preus]="opcions()" [triats]="preus()" (triar)="alternarPreu($event)" />
+      <div class="altre">
+        <app-camp-diners
+          #campPreu
+          idCamp="preu-nou"
+          [etiqueta]="ts.t('preu_altre')"
+          [valor]="preuNou()"
+          [error]="errorPreuNou()"
+          (valorCanviat)="escriurePreuNou($event)"
+          (keydown.enter)="$event.preventDefault(); afegirPreu()"
+        />
+        <button type="button" class="boto boto--linia" (click)="afegirPreu()">{{ ts.t('afegir') }}</button>
+      </div>
+      @if (intentat() && errorPreus()) {
+        <p class="error" role="alert">{{ errorPreus() }}</p>
+      }
+    </section>
+
+    <app-camp-diners
+      idCamp="canvi"
+      [etiqueta]="ts.t('canvi')"
+      [ajuda]="ts.t('canvi_ajuda')"
+      [valor]="canvi()"
+      [error]="intentat() ? errorCanvi() : ''"
+      (valorCanviat)="canvi.set($event)"
+    />
+
+    <section class="camp">
+      <h2>{{ ts.t('repartiment') }}</h2>
+      <p class="ajuda">{{ ts.t('repartiment_ajuda') }}</p>
+      <ul>
+        @for (p of parts(); track p.id; let i = $index) {
+          <li>
+            <span class="mostra" [style.background]="'var(--part-' + p.color + ')'"></span>
+            <input
+              class="camp-text"
+              type="text"
+              maxlength="16"
+              autocomplete="off"
+              [attr.aria-label]="ts.t('part_nom', i + 1)"
+              [value]="p.nom"
+              (input)="canviarPart(p.id, { nom: valorDe($event) })"
+            />
+            <span class="pes">
+              <input
+                class="camp-text"
+                type="text"
+                inputmode="decimal"
+                maxlength="6"
+                autocomplete="off"
+                [attr.aria-label]="ts.t('part_pes', p.nom || i + 1)"
+                [value]="p.pes"
+                (input)="canviarPart(p.id, { pes: valorDe($event) })"
+              />
+              <span aria-hidden="true">%</span>
+            </span>
+            <button type="button" class="treure" [disabled]="parts().length === 1" [attr.aria-label]="ts.t('part_treure', p.nom || i + 1)" (click)="treurePart(p.id)">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            </button>
+          </li>
+        }
+      </ul>
+      <div class="peu-parts">
+        <p class="suma" [class.suma--mal]="!sumaCorrecta()" aria-live="polite">{{ textSuma() }}</p>
+        @if (parts().length < maxParts) {
+          <button type="button" class="boto boto--text" (click)="afegirPart()">{{ ts.t('part_afegir') }}</button>
+        }
+      </div>
+      @if (intentat() && errorParts()) {
+        <p class="error" role="alert">{{ errorParts() }}</p>
+      }
+    </section>
+  </div>
+
+  <div class="botons">
+    <button type="button" class="boto boto--linia" (click)="cancelar.emit()">{{ ts.t('cancelar') }}</button>
+    <button type="submit" class="boto boto--ple boto--gran">{{ ts.t(quinto() ? 'desar' : 'iniciar') }}</button>
+  </div>
+</form>

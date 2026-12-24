@@ -1,0 +1,59 @@
+<div class="cartell">
+  <div class="boles" aria-hidden="true">
+    <img class="bola bola--1" src="cartell/bola-or.webp" alt="" width="120" height="200" />
+    <img class="bola bola--2" src="cartell/bola-neu.webp" alt="" width="82" height="150" />
+    <img class="bola bola--3" src="cartell/bola-ratlles.webp" alt="" width="98" height="187" />
+  </div>
+  <div class="estrelles" aria-hidden="true">
+    <img src="cartell/estrella.webp" alt="" width="116" height="116" />
+    <img src="cartell/estrella.webp" alt="" width="116" height="116" />
+    <img src="cartell/estrella.webp" alt="" width="116" height="116" />
+  </div>
+
+  <main>
+    <h1>
+      <span class="dalt">{{ ts.t('per_nadal') }}</span>
+      <img class="retol" src="cartell/quinto.svg" alt="Quinto" width="3400" height="940" />
+      <span class="baix">{{ ts.t('lema') }}</span>
+    </h1>
+
+    <p class="intro">{{ ts.t('intro') }}</p>
+    <button type="button" class="boto boto--ple boto--gran" (click)="comencar.emit()">{{ ts.t('comencar') }}</button>
+  </main>
+
+  <app-lloro-animat class="lloro" />
+</div>
+
+@if (servei.quintos().length) {
+  <section class="desats">
+    <div class="dins">
+      <h2>{{ ts.t('desats') }}</h2>
+      <ul>
+        @for (q of servei.quintos(); track q.id) {
+          <li>
+            <div class="dades">
+              <h3>{{ q.nom }}</h3>
+              <p>{{ ts.data(q.creat) }} · {{ ts.partides(q.partides.length) }}</p>
+            </div>
+            <button type="button" class="boto boto--linia" (click)="servei.obrir(q.id)">
+              {{ ts.t('continuar') }}<span class="visualment-amagat">: {{ q.nom }}</span>
+            </button>
+            <button type="button" class="boto boto--text" (click)="perEliminar.set(q)">
+              {{ ts.t('eliminar') }}<span class="visualment-amagat">: {{ q.nom }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+@if (perEliminar(); as q) {
+  <app-dialeg [titol]="ts.t('eliminar_quinto', q.nom)" (tancar)="perEliminar.set(null)">
+    <p>{{ ts.t('eliminar_quinto_text', q.partides.length) }}</p>
+    <div class="botons">
+      <button type="button" class="boto boto--linia" (click)="perEliminar.set(null)">{{ ts.t('cancelar') }}</button>
+      <button type="button" class="boto boto--ple" (click)="eliminar(q.id)">{{ ts.t('eliminar') }}</button>
+    </div>
+  </app-dialeg>
+}

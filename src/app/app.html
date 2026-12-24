@@ -56,4 +56,9 @@
       <iframe [src]="urlsApps['altres-projectes']" title="Altres projectes" (load)="onIframeCarregada($event)"></iframe>
     </app-window-wrapper>
   }
+  @if (wm.muntades().has('quinto')) {
+    <app-window-wrapper id="quinto" [title]="ts.t('app_quinto')" [initialMaximized]="true">
+      <iframe [src]="urlsApps['quinto']" title="Quinto" (load)="onIframeCarregada($event)"></iframe>
+    </app-window-wrapper>
+  }
 }

@@ -1,0 +1,46 @@
+:host { --lloro: 98px; display: block; width: min(1440px, 100%); margin-inline: auto; padding: 0.8rem clamp(0.8rem, 3vw, 2.5rem) 3rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+header .boto { color: var(--tinta); text-decoration: none; }
+header .boto:hover { text-decoration: underline; }
+.tornar { margin-left: -0.6rem; }
+/* L'espai de la dreta i l'alçada mínima són per al lloro, que hi treu el cap. */
+h1 {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--lloro) * 0.84 - 1rem);
+  padding-right: calc(var(--lloro) + 1.2rem);
+  font-size: clamp(2.3rem, 7vw, 3.6rem); overflow-wrap: anywhere;
+}
+h2 { font-size: clamp(2.1rem, 8vw, 2.6rem); }
+
+main { position: relative; display: grid; gap: 1.2rem; align-items: start; }
+main > * { min-width: 0; }
+header.sol, main.sol { max-width: 560px; }
+.joc { display: grid; gap: 1.3rem; }
+
+/* El lloro està posat a la vora del primer panell: la branca hi descansa i la
+   cua penja per davant del paper, però per darrere dels textos i botons. */
+.lloro { position: absolute; z-index: 1; top: calc(var(--lloro) * -0.84); right: 0.6rem; width: var(--lloro); pointer-events: none; }
+.joc > *, .resultats > * { position: relative; z-index: 2; }
+.resultats > .cap { z-index: 3; }
+.iniciar { width: 100%; }
+
+.cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+dl { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; margin: 1rem 0 1.4rem; }
+dt { display: flex; align-items: center; gap: 0.45rem; font-weight: 600; }
+dd { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+.buit { padding: 0.5rem; font-size: 1.1rem; font-weight: 500; }
+.botons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.7rem; }
+
+@media (min-width: 700px) {
+  :host { --lloro: 132px; }
+}
+
+@media (min-width: 1340px) {
+  main:not(.sol) { grid-template-columns: 370px minmax(0, 1fr); }
+  main:not(.sol) .joc { position: sticky; top: 1.2rem; }
+  /* Aquí el primer panell de la dreta és el de resultats: deixa lloc a la cua. */
+  .resultats > .cap { padding-right: calc(var(--lloro) - 0.4rem); }
+}
