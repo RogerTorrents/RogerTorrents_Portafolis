@@ -54,7 +54,9 @@ la versió de la clau. Res surt del dispositiu (textos a `legal.data.ts` del She
   `FRASES`, en ordre de bombo: totes abans de repetir); quiet amb
   `prefers-reduced-motion`. La imatge descarregada usa `lloro/obert.webp`.
 - Boles de la portada (`boles`): en tocar-ne una cau i desapareix fins que es torna a
-  entrar a la portada. El so es genera amb Web Audio (`SoBolaService`), sense fitxers.
+  entrar a la portada. Estrelles (`estrelles`): en tocar-les
+  fan una volta. Sons a `public/sons/` (`SonsService`); no usar Web Audio: al mòbil de
+  l'usuari no sonava fins que havia sonat un àudio normal.
 - Caveat Brush (títols) + Instrument Sans (cos i xifres).
 - Colors de les parts `--part-0..4` (validats per a daltonisme): van lligats a la
   part (`Part.color`), mai a la posició.
