@@ -12,8 +12,7 @@
 
 main { position: relative; z-index: 1; width: min(680px, 100%); }
 h1 { display: grid; }
-.dalt { margin-left: 10%; font-size: clamp(1.9rem, 6.5vw, 3.4rem); }
-.retol { width: 100%; margin-top: 0.3rem; }
+.retol { width: 100%; }
 .baix { justify-self: end; margin-top: -0.35em; font-size: clamp(2.1rem, 7.6vw, 4.2rem); text-align: right; }
 .intro { max-width: 30rem; margin: 1.8rem 0 1.4rem; font-size: 1.15rem; font-weight: 500; }
 
@@ -46,11 +45,32 @@ h3 { font-family: var(--font-cos); font-size: 1.15rem; font-weight: 700; line-he
 .dades p { color: var(--tinta-suau); }
 .botons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.7rem; }
 
-/* En pantalles estretes el lloro va sota el botó, no a sobre del text. */
+/* Pantalles petites: el lloro puja al costat del botó i tot queda més recollit.
+   Si hi ha quintos desats, està posat a la vora de la franja blanca. */
 @media (max-width: 1080px) {
-  .cartell { padding-bottom: 1rem; }
-  .lloro { position: relative; right: auto; bottom: auto; justify-self: end; width: clamp(130px, 32vw, 210px); margin-top: 0.8rem; }
+  .cartell { --lloro: 170px; padding-top: 205px; padding-bottom: 1rem; overflow: visible; overflow-x: clip; }
+  .lloro { position: relative; z-index: 1; right: auto; bottom: auto; justify-self: end; width: var(--lloro); margin-top: -110px; }
+  .amb-desats { flex: none; padding-bottom: 0; }
+  .amb-desats .lloro { margin-bottom: calc(var(--lloro) * -0.42); }
+  .desats { flex: 1; padding-top: 1.4rem; }
+  .estrelles { width: clamp(130px, 26vw, 200px); }
 }
-@media (max-height: 620px) and (min-width: 700px) {
+@media (max-width: 700px) {
+  .cartell { --lloro: min(31vw, 150px); padding-top: 132px; }
+  .estrelles { width: 135px; }
+  .bola--1 { height: 118px; }
+  .bola--2 { height: 80px; }
+  .bola--3 { height: 100px; }
+  .intro { margin: 1rem 0; font-size: 1.05rem; }
+  .lloro { right: -0.9rem; margin-top: -60px; }
+  main .boto { padding-inline: 1rem; font-size: 1.1rem; }
+}
+@media (max-width: 560px) {
+  .dades { flex-basis: 100%; }
+}
+@media (max-width: 345px) {
+  .cartell { --lloro: 82px; }
+}
+@media (max-height: 620px) and (min-width: 1081px) {
   .cartell { padding-top: 110px; }
 }

@@ -47,7 +47,9 @@ la versió de la clau. Res surt del dispositiu (textos a `legal.data.ts` del She
   blanca. Tema clar únicament.
 - Rètol QUINTO, lloro, boles i estrelles extrets del cartell (`public/cartell/`).
 - Lloro animat (`lloro-animat`), a la portada i, en petit, posat a la vora del panell dins de cada quinto: 8 fotogrames dibuixats per l'usuari a
-  `public/lloro/` (560 px, alineats entre ells). Parpelleja, mira i riu; quiet amb
+  `public/lloro/` (560 px, alineats entre ells). Parpelleja, mira i riu; en tocar-lo
+  fa un saltet i diu una frase (`VeuLloroService`: fitxers a `lloro/veus/`, llista a
+  `FRASES`, en ordre de bombo: totes abans de repetir); quiet amb
   `prefers-reduced-motion`. La imatge descarregada usa `cartell/lloro.webp`.
 - Caveat Brush (títols) + Instrument Sans (cos i xifres).
 - Colors de les parts `--part-0..4` (validats per a daltonisme): van lligats a la

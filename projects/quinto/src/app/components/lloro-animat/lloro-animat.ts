@@ -1,4 +1,6 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal, viewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal, viewChild, viewChildren } from '@angular/core';
+import { TraduccioService } from '../../services/traduccio.service';
+import { VeuLloroService } from '../../services/veu-lloro.service';
 
 /** Fotogrames de `public/lloro/`: tots tenen la mateixa mida i el cos al mateix lloc. */
 const FOTOGRAMES = ['obert', 'mig-1', 'mig-2', 'tancat', 'mig-3', 'mig-4', 'mira-1', 'mira-2'] as const;
@@ -21,23 +23,35 @@ const GESTOS: readonly (readonly Pas[])[] = [
   RIALLA,
 ];
 
-/** Lloro de la portada: parpelleja, riu, gira el cap i es balanceja a la branca. */
+/** Resposta al toc: riu mentre parla i acaba mirant. */
+function resposta(durada: number): readonly Pas[] {
+  return [...TANCAR, ['tancat', Math.max(500, durada - 300)], ...OBRIR, ['mira-1', 350]];
+}
+
+/** Lloro animat: parpelleja, riu, mira i es balanceja. En tocar-lo, diu una frase i fa un saltet. */
 @Component({
   selector: 'app-lloro-animat',
   template: `
-    @for (f of fotogrames; track f) {
-      <img #imatge [src]="'lloro/' + f + '.webp'" alt="" width="560" height="708" [class.visible]="f === actual()" />
-    }
+    <button #boto type="button" [attr.aria-label]="ts.t('lloro')" (click)="tocar()">
+      @for (f of fotogrames; track f) {
+        <img #imatge [src]="'lloro/' + f + '.webp'" alt="" width="560" height="708" draggable="false" [class.visible]="f === actual()" />
+      }
+    </button>
   `,
   styleUrl: './lloro-animat.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { 'aria-hidden': 'true' },
 })
 export class LloroAnimat implements AfterViewInit {
+  protected readonly ts = inject(TraduccioService);
   protected readonly fotogrames = FOTOGRAMES;
   protected readonly actual = signal<Fotograma>('obert');
 
   private readonly imatges = viewChildren<ElementRef<HTMLImageElement>>('imatge');
+  private readonly boto = viewChild.required<ElementRef<HTMLButtonElement>>('boto');
+  private readonly veu = inject(VeuLloroService);
+  /** `false` si les imatges no han carregat o es demana menys moviment. */
+  private animable = false;
+  private properGest = 0;
   private temporitzador: ReturnType<typeof setTimeout> | undefined;
   private destruit = false;
 
@@ -45,10 +59,12 @@ export class LloroAnimat implements AfterViewInit {
     inject(DestroyRef).onDestroy(() => {
       this.destruit = true;
       clearTimeout(this.temporitzador);
+      this.veu.callar();
     });
   }
 
   async ngAfterViewInit(): Promise<void> {
+    this.veu.preparar();
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     try {
       // Fins que no hi són tots no es mou: així cap fotograma surt buit.
@@ -56,12 +72,31 @@ export class LloroAnimat implements AfterViewInit {
     } catch {
       return;
     }
-    this.gest(0);
+    this.animable = true;
+    this.gest();
   }
 
-  private gest(index: number): void {
+  protected tocar(): void {
+    const durada = this.veu.parlar();
+    if (!this.animable) return;
+    this.boto().nativeElement.animate(
+      [
+        { transform: 'none' },
+        { transform: 'translateY(-9%) rotate(-5deg)', offset: 0.25 },
+        { transform: 'translateY(0) rotate(4deg)', offset: 0.5 },
+        { transform: 'translateY(-4%) rotate(-2deg)', offset: 0.72 },
+        { transform: 'none' },
+      ],
+      { duration: 750, easing: 'ease-in-out' },
+    );
+    clearTimeout(this.temporitzador);
+    this.reproduir(resposta(durada), () => this.gest());
+  }
+
+  private gest(): void {
+    const gest = GESTOS[this.properGest++ % GESTOS.length];
     const espera = 1400 + Math.random() * 2200;
-    this.reproduir([['obert', espera], ...GESTOS[index % GESTOS.length]], () => this.gest(index + 1));
+    this.reproduir([['obert', espera], ...gest], () => this.gest());
   }
 
   private reproduir(passos: readonly Pas[], final: () => void): void {

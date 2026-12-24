@@ -24,9 +24,16 @@ describe('App', () => {
     // jsdom no implementa el desplaçament.
     window.scrollTo = () => undefined;
     Element.prototype.scrollIntoView = () => undefined;
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
     fixture = TestBed.createComponent(App);
     html = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
+  });
+
+  it('en tocar el lloro sona', async () => {
+    await clic('Fes parlar el lloro');
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
   });
 
   it('no deixa iniciar amb el formulari incomplet', async () => {

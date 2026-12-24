@@ -21,7 +21,7 @@ header.sol, main.sol { max-width: 560px; }
 
 /* El lloro està posat a la vora del primer panell: la branca hi descansa i la
    cua penja per davant del paper, però per darrere dels textos i botons. */
-.lloro { position: absolute; z-index: 1; top: calc(var(--lloro) * -0.84); right: 0.6rem; width: var(--lloro); pointer-events: none; }
+.lloro { position: absolute; z-index: 1; top: calc(var(--lloro) * -0.84); right: 0.6rem; width: var(--lloro); }
 .joc > *, .resultats > * { position: relative; z-index: 2; }
 .resultats > .cap { z-index: 3; }
 .iniciar { width: 100%; }

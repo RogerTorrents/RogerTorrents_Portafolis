@@ -3,8 +3,8 @@ import { Centims, Idioma, ResultatPartida } from '../models/quinto.model';
 import { formatDiners, formatPercentatge, localDe } from '../utils/diners.util';
 
 const CA = {
-  per_nadal: 'per nadal',
   lema: 'comptador de partides',
+  lloro: 'Fes parlar el lloro',
   intro: 'Apunta el que es recull a cada partida i sabràs al moment què toca a cada part.',
   comencar: 'Començar un quinto',
   desats: 'Quintos desats',
@@ -97,8 +97,8 @@ export type ClauText = keyof typeof CA;
 type Diccionari = Readonly<Record<ClauText, string>>;
 
 const ES: Diccionari = {
-  per_nadal: 'por navidad',
   lema: 'contador de partidas',
+  lloro: 'Haz hablar al loro',
   intro: 'Apunta lo que se recoge en cada partida y sabrás al momento qué le toca a cada parte.',
   comencar: 'Empezar un quinto',
   desats: 'Quintos guardados',
@@ -188,8 +188,8 @@ const ES: Diccionari = {
 };
 
 const EN: Diccionari = {
-  per_nadal: 'at christmas',
   lema: 'game counter',
+  lloro: 'Make the parrot talk',
   intro: 'Enter what was collected in each game and see straight away what each share gets.',
   comencar: 'Start a quinto',
   desats: 'Saved quintos',

@@ -1,4 +1,4 @@
-<div class="cartell">
+<div class="cartell" [class.amb-desats]="servei.quintos().length">
   <div class="boles" aria-hidden="true">
     <img class="bola bola--1" src="cartell/bola-or.webp" alt="" width="120" height="200" />
     <img class="bola bola--2" src="cartell/bola-neu.webp" alt="" width="82" height="150" />
@@ -12,7 +12,6 @@
 
   <main>
     <h1>
-      <span class="dalt">{{ ts.t('per_nadal') }}</span>
       <img class="retol" src="cartell/quinto.svg" alt="Quinto" width="3400" height="940" />
       <span class="baix">{{ ts.t('lema') }}</span>
     </h1>
