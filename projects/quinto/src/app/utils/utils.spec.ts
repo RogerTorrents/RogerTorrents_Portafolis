@@ -1,6 +1,6 @@
 import { Partida, Quinto } from '../models/quinto.model';
 import { formatPercentatge, llegirDiners, llegirPercentatge, textDiners } from './diners.util';
-import { marquesEix, salteigEtiquetes } from './eix.util';
+import { barresPerLinia, resumirPublic } from './public.util';
 import { calcular, errorTotal, repartir, resumir } from './repartiment.util';
 import { crearXlsx, dataExcel, lletraColumna } from './xlsx.util';
 
@@ -82,16 +82,35 @@ describe('repartiment', () => {
   });
 });
 
-it('eix: marques rodones que cobreixen el màxim', () => {
-  expect(marquesEix(6250)).toEqual([0, 2000, 4000, 6000, 8000]);
-  for (const m of [1, 7, 99, 100, 12345, 99_999_999]) {
-    const marques = marquesEix(m);
-    expect(marques[marques.length - 1]).toBeGreaterThanOrEqual(m);
-    expect(marques.length).toBeLessThanOrEqual(7);
-    expect(new Set(marques).size).toBe(marques.length);
-  }
-  expect(salteigEtiquetes(30)).toBe(1);
-  expect(salteigEtiquetes(40)).toBe(2);
+describe('públic', () => {
+  const files = (...dades: [preu: number, pagat: number][]) =>
+    resumir({
+      id: 'q', nom: 'Q', creat: 0, preus: [100], canvi: 0, esborrany: null, parts: PARTS,
+      partides: dades.map(([preu, total], i) => ({ id: String(i), creada: 0, preu, total, canvi: 0, parts: PARTS })),
+    }).files;
+
+  it('mitjanes per preu, extrems i preu que més recapta', () => {
+    const r = resumirPublic(files([100, 10000], [50, 6000], [100, 8000], [200, 12000]));
+    expect(r?.mitjana).toBe(90);
+    expect(r?.mesGent.numero).toBe(2);
+    expect(r?.menysGent.numero).toBe(4);
+    expect(r?.preus).toEqual([
+      { preu: 50, partides: 1, persones: 120, pagat: 6000 },
+      { preu: 100, partides: 2, persones: 90, pagat: 9000 },
+      { preu: 200, partides: 1, persones: 60, pagat: 12000 },
+    ]);
+    expect(r?.mesRecapta?.preu).toBe(200);
+  });
+
+  it('sense partides, amb un sol preu o amb empat no destaca cap preu', () => {
+    expect(resumirPublic([])).toBeNull();
+    expect(resumirPublic(files([100, 500], [100, 900]))?.mesRecapta).toBeNull();
+    expect(resumirPublic(files([100, 500], [50, 500]))?.mesRecapta).toBeNull();
+  });
+
+  it('reparteix les barres en línies equilibrades', () => {
+    expect([1, 18, 19, 32, 40].map((n) => barresPerLinia(n))).toEqual([1, 18, 10, 16, 14]);
+  });
 });
 
 it('xlsx: columnes, dates i signatura ZIP', () => {

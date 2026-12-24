@@ -1,0 +1,19 @@
+/* Les boles pengen de dalt de tot: el fil forma part de cada imatge. */
+:host { position: absolute; top: 0; left: clamp(0.8rem, 4vw, 4rem); display: flex; align-items: flex-start; gap: clamp(0.8rem, 3vw, 2.2rem); }
+.bola { flex: none; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.caiguda { visibility: hidden; }
+img { display: block; width: auto; max-width: none; height: var(--alt); transform-origin: 50% -100px; animation: balanceig 5s ease-in-out infinite alternate; user-select: none; }
+.bola--or { --alt: clamp(120px, 19vh, 185px); }
+.bola--neu { --alt: clamp(80px, 12vh, 125px); }
+.bola--neu img { animation-duration: 4.2s; }
+.bola--ratlles { --alt: clamp(100px, 16vh, 160px); }
+.bola--ratlles img { animation-duration: 5.8s; }
+@keyframes balanceig {
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
+}
+@media (max-width: 700px) {
+  .bola--or { --alt: 118px; }
+  .bola--neu { --alt: 80px; }
+  .bola--ratlles { --alt: 100px; }
+}

@@ -40,7 +40,9 @@ la versió de la clau. Res surt del dispositiu (textos a `legal.data.ts` del She
 
 ## Descàrregues
 - `utils/xlsx.util.ts`: generador propi d'.xlsx (ZIP sense comprimir), sense llibreries.
-- `utils/imatge.util.ts`: PNG amb canvas (gràfica + taula).
+- `utils/imatge.util.ts`: PNG amb canvas: dades destacades, taula, gent a
+  cada partida (color = preu, de clar a fosc) i comparació entre preus. Les
+  xifres surten de `utils/public.util.ts`; sempre mitjanes, mai suma de persones.
 
 ## Disseny
 - Groc `#efd66f`, vermell `#ae2823`, tinta `#1a1c12`, panells `#fffdf4` i franja
@@ -50,10 +52,12 @@ la versió de la clau. Res surt del dispositiu (textos a `legal.data.ts` del She
   `public/lloro/` (560 px, alineats entre ells). Parpelleja, mira i riu; en tocar-lo
   fa un saltet i diu una frase (`VeuLloroService`: fitxers a `lloro/veus/`, llista a
   `FRASES`, en ordre de bombo: totes abans de repetir); quiet amb
-  `prefers-reduced-motion`. La imatge descarregada usa `cartell/lloro.webp`.
+  `prefers-reduced-motion`. La imatge descarregada usa `lloro/obert.webp`.
+- Boles de la portada (`boles`): en tocar-ne una cau i desapareix fins que es torna a
+  entrar a la portada. El so es genera amb Web Audio (`SoBolaService`), sense fitxers.
 - Caveat Brush (títols) + Instrument Sans (cos i xifres).
 - Colors de les parts `--part-0..4` (validats per a daltonisme): van lligats a la
-  part (`Part.color`), mai a la posició. Duplicats a `COLORS_PARTS` per al canvas.
+  part (`Part.color`), mai a la posició.
 - La taula es converteix en fitxes amb `@container` (< 820 px).
 
 ## Regles de Desenvolupament

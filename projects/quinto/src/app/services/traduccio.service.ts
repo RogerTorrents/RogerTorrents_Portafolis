@@ -5,6 +5,7 @@ import { formatDiners, formatPercentatge, localDe } from '../utils/diners.util';
 const CA = {
   lema: 'comptador de partides',
   lloro: 'Fes parlar el lloro',
+  bola: 'Fer caure la bola',
   intro: 'Apunta el que es recull a cada partida i sabràs al moment què toca a cada part.',
   comencar: 'Començar un quinto',
   desats: 'Quintos desats',
@@ -91,6 +92,17 @@ const CA = {
   descarregar_xlsx: 'Taula (Excel)',
   descarregar_png: 'Taula i gràfica (imatge)',
   err_descarrega: 'No s’ha pogut crear el fitxer. Torna-ho a provar.',
+
+  img_mitjana: 'Mitjana',
+  img_mitjana_detall: 'persones per partida',
+  img_mes_gent: 'Partida amb més gent',
+  img_menys_gent: 'Partida amb menys gent',
+  img_mes_recapta: 'Preu que més recapta',
+  img_per_partida: '{0} per partida',
+  img_gent_partida: 'Gent que ha jugat a cada partida',
+  img_segons_preu: 'Segons el preu',
+  img_gent_mitjana: 'Gent per partida (mitjana)',
+  img_pagat_mitjana: 'Pagat per partida (mitjana)',
 };
 
 export type ClauText = keyof typeof CA;
@@ -99,6 +111,7 @@ type Diccionari = Readonly<Record<ClauText, string>>;
 const ES: Diccionari = {
   lema: 'contador de partidas',
   lloro: 'Haz hablar al loro',
+  bola: 'Hacer caer la bola',
   intro: 'Apunta lo que se recoge en cada partida y sabrás al momento qué le toca a cada parte.',
   comencar: 'Empezar un quinto',
   desats: 'Quintos guardados',
@@ -185,11 +198,23 @@ const ES: Diccionari = {
   descarregar_xlsx: 'Tabla (Excel)',
   descarregar_png: 'Tabla y gráfica (imagen)',
   err_descarrega: 'No se ha podido crear el archivo. Vuelve a probarlo.',
+
+  img_mitjana: 'Media',
+  img_mitjana_detall: 'personas por partida',
+  img_mes_gent: 'Partida con más gente',
+  img_menys_gent: 'Partida con menos gente',
+  img_mes_recapta: 'Precio que más recauda',
+  img_per_partida: '{0} por partida',
+  img_gent_partida: 'Gente que ha jugado en cada partida',
+  img_segons_preu: 'Según el precio',
+  img_gent_mitjana: 'Gente por partida (media)',
+  img_pagat_mitjana: 'Pagado por partida (media)',
 };
 
 const EN: Diccionari = {
   lema: 'game counter',
   lloro: 'Make the parrot talk',
+  bola: 'Drop the bauble',
   intro: 'Enter what was collected in each game and see straight away what each share gets.',
   comencar: 'Start a quinto',
   desats: 'Saved quintos',
@@ -276,6 +301,17 @@ const EN: Diccionari = {
   descarregar_xlsx: 'Table (Excel)',
   descarregar_png: 'Table and chart (image)',
   err_descarrega: 'The file couldn’t be created. Try again.',
+
+  img_mitjana: 'Average',
+  img_mitjana_detall: 'people per game',
+  img_mes_gent: 'Busiest game',
+  img_menys_gent: 'Quietest game',
+  img_mes_recapta: 'Price that raises most',
+  img_per_partida: '{0} per game',
+  img_gent_partida: 'People who played each game',
+  img_segons_preu: 'By price',
+  img_gent_mitjana: 'People per game (average)',
+  img_pagat_mitjana: 'Paid per game (average)',
 };
 
 function esIdiomaValid(valor: unknown): valor is Idioma {

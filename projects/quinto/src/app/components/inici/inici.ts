@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, inject, output, signal } from '@ang
 import { Quinto } from '../../models/quinto.model';
 import { QuintosService } from '../../services/quintos.service';
 import { TraduccioService } from '../../services/traduccio.service';
+import { Boles } from '../boles/boles';
 import { Dialeg } from '../dialeg/dialeg';
 import { LloroAnimat } from '../lloro-animat/lloro-animat';
 
 /** Portada: el cartell, el botó per començar i els quintos desats al dispositiu. */
 @Component({
   selector: 'app-inici',
-  imports: [Dialeg, LloroAnimat],
+  imports: [Boles, Dialeg, LloroAnimat],
   templateUrl: './inici.html',
   styleUrl: './inici.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
