@@ -15,6 +15,8 @@ const CA = {
   una_partida: '1 partida',
   n_partides: '{0} partides',
   error_desat: 'El navegador no deixa desar les dades. Descarrega els resultats abans de tancar.',
+  sense_connexio: 'Sense connexió a internet.',
+  sense_connexio_text: 'Pots continuar: les partides es guarden en aquest dispositiu. No tanquis ni recarreguis la pàgina fins que torni, perquè no es podria obrir.',
 
   nou_titol: 'Nou quinto',
   configurar_titol: 'Configuració',
@@ -122,6 +124,8 @@ const ES: Diccionari = {
   una_partida: '1 partida',
   n_partides: '{0} partidas',
   error_desat: 'El navegador no deja guardar los datos. Descarga los resultados antes de cerrar.',
+  sense_connexio: 'Sin conexión a internet.',
+  sense_connexio_text: 'Puedes continuar: las partidas se guardan en este dispositivo. No cierres ni recargues la página hasta que vuelva, porque no se podría abrir.',
 
   nou_titol: 'Nuevo quinto',
   configurar_titol: 'Configuración',
@@ -226,6 +230,8 @@ const EN: Diccionari = {
   una_partida: '1 game',
   n_partides: '{0} games',
   error_desat: 'The browser won’t save your data. Download the results before you close.',
+  sense_connexio: 'No internet connection.',
+  sense_connexio_text: 'You can carry on: games are saved on this device. Don’t close or reload the page until it’s back, because it wouldn’t open.',
 
   nou_titol: 'New quinto',
   configurar_titol: 'Settings',

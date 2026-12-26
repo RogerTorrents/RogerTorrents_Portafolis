@@ -18,6 +18,9 @@ main { position: relative; display: grid; gap: 1.2rem; align-items: start; }
 main > * { min-width: 0; }
 header.sol, main.sol { max-width: 560px; }
 .joc { display: grid; gap: 1.3rem; }
+.connexio:empty { display: none; }
+.sense-connexio { padding: 0.8rem 1rem; color: var(--paper); background: var(--vermell-fosc); border-radius: 10px; }
+.sense-connexio strong { display: block; }
 
 /* El lloro està posat a la vora del primer panell: la branca hi descansa i la
    cua penja per davant del paper, però per darrere dels textos i botons. */

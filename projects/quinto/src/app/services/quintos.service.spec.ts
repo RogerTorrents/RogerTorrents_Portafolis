@@ -72,4 +72,14 @@ describe('QuintosService', () => {
     expect(s.errorDesat()).toBe(true);
     expect(s.actiu()?.nom).toBe('Prova');
   });
+
+  it('demana emmagatzematge permanent en obrir un quinto, encara que el navegador ho refusi', () => {
+    const persist = vi.fn().mockRejectedValue(new Error('no'));
+    vi.stubGlobal('navigator', { storage: { persist } });
+    const s = reobrir();
+    s.crear(CONFIG);
+    expect(persist).toHaveBeenCalledOnce();
+    expect(s.quintos()).toHaveLength(1);
+    vi.unstubAllGlobals();
+  });
 });

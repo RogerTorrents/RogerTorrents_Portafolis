@@ -38,6 +38,13 @@ omplir, `esborrany`). En llegir es valida; el que no sigui vàlid s'ignora i se'
 desa una còpia a `quinto.dades.malmeses`. Si canvia el format, cal migrar o pujar
 la versió de la clau. Res surt del dispositiu (textos a `legal.data.ts` del Shell).
 
+En obrir un quinto es demana `navigator.storage.persist()`. No caduca, però Safari pot
+esborrar-ho si passen 7 dies d'ús del navegador sense entrar a l'app.
+
+Sense internet es desa igual. En iniciar una partida (`ConnexioService`) es comprova la
+connexió i s'avisa: el perill és tancar o recarregar, perquè no hi ha service worker i
+la pàgina no es podria tornar a obrir.
+
 ## Descàrregues
 - `utils/xlsx.util.ts`: generador propi d'.xlsx (ZIP sense comprimir), sense llibreries.
 - `utils/imatge.util.ts`: PNG amb canvas: dades destacades, taula, gent a

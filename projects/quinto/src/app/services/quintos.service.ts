@@ -59,6 +59,7 @@ export class QuintosService {
 
   obrir(id: string): void {
     this.actiuId.set(id);
+    this.protegir();
   }
 
   tancar(): void {
@@ -117,6 +118,14 @@ export class QuintosService {
 
   eliminarPartida(id: string): void {
     this.modificar((q) => ({ ...q, partides: q.partides.filter((p) => p.id !== id) }));
+  }
+
+  /**
+   * Demana al navegador que no esborri les dades si el dispositiu va just
+   * d'espai. Pot dir que no; en aquest cas es desen igual, amb la protecció normal.
+   */
+  private protegir(): void {
+    navigator.storage?.persist?.().catch(() => undefined);
   }
 
   private modificar(canvi: (q: Quinto) => Quinto): void {

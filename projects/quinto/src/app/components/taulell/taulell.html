@@ -11,6 +11,11 @@
 
 <main [class.sol]="!r.files.length">
   <section class="paper joc">
+    <div class="connexio" role="status">
+      @if (connexio.senseConnexio()) {
+        <p class="sense-connexio"><strong>{{ ts.t('sense_connexio') }}</strong> {{ ts.t('sense_connexio_text') }}</p>
+      }
+    </div>
     @if (q.esborrany; as esborrany) {
       <app-partida-nova [quinto]="q" [esborrany]="esborrany" (calculada)="mostrarResultat($event)" />
     } @else {

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { Partida, Quinto } from '../../models/quinto.model';
+import { ConnexioService } from '../../services/connexio.service';
 import { QuintosService } from '../../services/quintos.service';
 import { TraduccioService } from '../../services/traduccio.service';
 import { resumir } from '../../utils/repartiment.util';
@@ -22,6 +23,7 @@ import { Taula } from '../taula/taula';
 export class Taulell {
   protected readonly ts = inject(TraduccioService);
   protected readonly servei = inject(QuintosService);
+  protected readonly connexio = inject(ConnexioService);
 
   readonly quinto = input.required<Quinto>();
   readonly configurar = output<void>();
@@ -40,6 +42,7 @@ export class Taulell {
   protected iniciar(): void {
     this.ultimaId.set(null);
     this.servei.iniciarPartida();
+    void this.connexio.comprovar();
   }
 
   protected mostrarResultat(id: string): void {
